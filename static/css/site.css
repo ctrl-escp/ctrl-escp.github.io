@@ -13,6 +13,9 @@ body {
   background-color: var(--body-background-color);
   color: #f1f1f1;
   font-family: system-ui;
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
 }
 a {
   color: wheat;
@@ -50,34 +53,44 @@ button:focus-visible,
 }
 
 header {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   background-color: #30307D;
-  width: 100%;
-  height: 3.5rem;
-  justify-content: space-between;
+  width: min(100%, 72rem);
+  min-height: 4rem;
+  box-sizing: border-box;
+  gap: 0.75rem 1rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
   border-radius: 5px;
   &> * {
-    padding: 0 .5rem;
+    padding: 0;
   }
   .logo-and-title {
     display: flex;
     align-items: center;
     gap: .5rem;
+    min-width: 0;
     text-decoration: none;
     .title {
       font-family: sans-serif;
-      font-size: clamp(0.9rem, 2.5vw, 1rem);
-      @media (max-width: 500px) {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      line-height: 1.2;
+      white-space: nowrap;
+      @media (max-width: 420px) {
         display: none;
       }
     }
   }
   nav {
+    justify-self: center;
     .nav-list {
       list-style: none;
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 0.5rem;
       margin: 0;
       padding: 0;
@@ -85,8 +98,10 @@ header {
     a {
       display: inline-flex;
       align-items: center;
-      min-height: 2.25rem;
-      padding: 0.35rem 0.75rem;
+      justify-content: center;
+      min-height: 2.75rem;
+      min-width: 5.75rem;
+      padding: 0.45rem 0.85rem;
       border-radius: 999px;
       text-decoration: none;
     }
@@ -97,24 +112,49 @@ header {
     }
   }
   .github-icon {
-    width: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    border-radius: 999px;
+    flex-shrink: 0;
   }
   .profile-pic {
     height: 2.5rem;
     border-radius: 50%;
   }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    nav {
+      grid-column: 1 / -1;
+      justify-self: stretch;
+    }
+
+    .nav-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    nav a {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 420px) {
+    padding: 0.75rem;
+  }
 }
 .home {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100vh - 1rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem) 1rem 2.5rem;
   overflow: hidden;
 
   .hero-background {
@@ -177,7 +217,7 @@ header {
     z-index: 1;
     display: grid;
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: clamp(2rem, 4vw, 4rem);
     max-width: 1400px;
     width: 100%;
     margin: 0 auto;
@@ -194,8 +234,12 @@ header {
     flex-direction: column;
     gap: 2rem;
     text-align: center;
+    width: min(100%, 42rem);
+    margin: 0 auto;
 
     @media (min-width: 1024px) {
+      width: auto;
+      margin: 0;
       text-align: left;
     }
   }
@@ -317,9 +361,16 @@ header {
     display: flex;
     flex-direction: column;
     gap: 3rem;
+    width: min(100%, 48rem);
+    margin: 0 auto;
 
     @media (max-width: 768px) {
       gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      width: auto;
+      margin: 0;
     }
   }
 
@@ -424,7 +475,7 @@ header {
     .social-links.enhanced {
       display: flex;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1rem;
       flex-wrap: wrap;
 
       @media (min-width: 1024px) {
@@ -436,6 +487,8 @@ header {
         flex-direction: column;
         align-items: center;
         gap: 0.5rem;
+        min-width: 6.75rem;
+        min-height: 6.75rem;
         padding: 1rem;
         background: linear-gradient(135deg,
           rgba(42, 45, 62, 0.6) 0%,
@@ -689,7 +742,14 @@ header {
       .item-links {
         margin-top: auto;
         padding-top: 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem 0.75rem;
         a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 2.25rem;
           color: #a0aec0;
           text-decoration: none;
           font-weight: 500;
