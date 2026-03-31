@@ -881,6 +881,9 @@ header {
         color: #cbd5e0;
         margin: 0.5rem 0;
         font-weight: 400;
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
       }
 
       .item-languages {
@@ -889,23 +892,52 @@ header {
         justify-content: center;
         gap: 0.5rem;
         margin: 0.5rem 0;
+        min-height: 2.25rem;
+        align-items: center;
       }
 
       .item-language {
-        color: #29A3EC;
         font-weight: 600;
         font-size: 0.9rem;
         text-transform: uppercase;
         letter-spacing: 0.05em;
         padding: 0.25rem 0.75rem;
-        background: rgba(41, 163, 236, 0.1);
         border-radius: 1rem;
-        border: 1px solid rgba(41, 163, 236, 0.3);
         margin: 0.5rem 0;
+      }
+
+      .item > .item-language {
+        min-height: 2.25rem;
+        display: inline-flex;
+        align-items: center;
       }
 
       .item-languages .item-language {
         margin: 0;
+      }
+
+      .item-language-javascript {
+        color: #f7df1e;
+        background: rgba(247, 223, 30, 0.14);
+        border: 1px solid rgba(247, 223, 30, 0.4);
+      }
+
+      .item-language-html {
+        color: #ff8b5e;
+        background: rgba(255, 139, 94, 0.12);
+        border: 1px solid rgba(255, 139, 94, 0.35);
+      }
+
+      .item-language-python {
+        color: #8ad0ff;
+        background: rgba(138, 208, 255, 0.12);
+        border: 1px solid rgba(138, 208, 255, 0.35);
+      }
+
+      .item-language-vue {
+        color: #63d9a0;
+        background: rgba(99, 217, 160, 0.12);
+        border: 1px solid rgba(99, 217, 160, 0.35);
       }
 
       .item-links {
