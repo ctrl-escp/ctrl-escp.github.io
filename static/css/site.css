@@ -396,12 +396,22 @@ header {
   }
 
   .haiku-section {
+    display: flex;
+    justify-content: center;
+
+    @media (min-width: 1024px) {
+      justify-content: flex-start;
+    }
+
     .an-unfortunate-haiku {
+      display: inline-block;
+      width: fit-content;
+      max-width: min(100%, 23rem);
       font-family: FangSong, sans-serif;
       font-size: 1.1rem;
       line-height: 1.6;
       color: #a0aec0;
-      padding: 1.5rem;
+      padding: 1.25rem 1.5rem;
       background: rgba(255, 255, 255, 0.05);
       border-radius: 1rem;
       border: 1px solid rgba(255, 255, 255, 0.1);
