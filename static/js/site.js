@@ -2,8 +2,13 @@
  * @param {string} target
  */
 function displayContent(target) {
+  const normalizedTarget = target === '#' ? '#home' : target;
+  const targetId = normalizedTarget.substring(1);
+
   Array.from(document.querySelectorAll('nav a')).forEach(el => {
-    if (el.dataset.target === target) {
+    const normalizedLinkTarget = el.dataset.target === '#' ? '#home' : el.dataset.target;
+
+    if (normalizedLinkTarget === normalizedTarget) {
       el.classList.add('active');
       el.setAttribute('aria-current', 'page');
     } else {
@@ -13,7 +18,6 @@ function displayContent(target) {
   });
 
   let found = false;
-  const targetId = target.substring(1);
 
   Array.from(document.querySelectorAll('main > *')).forEach(el => {
     if (el.id === targetId) {
@@ -22,7 +26,7 @@ function displayContent(target) {
 
       if (targetId === 'projects') {
         animateProjectCards();
-      } else if (targetId === '' || targetId === 'home') {
+      } else if (targetId === 'home') {
         initHomeAnimations();
       }
     } else {
@@ -188,6 +192,7 @@ function resetHomeAnimations() {
 }
 
 const pagePaths = [
+  'pages/home.html',
   'pages/projects.html',
   'pages/articles.html',
   'pages/not-found.html'
@@ -195,7 +200,7 @@ const pagePaths = [
 
 async function loadPageFragments() {
   const main = document.querySelector('main');
-  if (main.querySelector('#projects')) {
+  if (main.querySelector('#home')) {
     return;
   }
 
