@@ -185,7 +185,31 @@ function resetHomeAnimations() {
   });
 }
 
-window.addEventListener('load', () => {
+const pagePaths = [
+  'pages/home.html',
+  'pages/projects.html',
+  'pages/articles.html',
+  'pages/not-found.html'
+];
+
+async function loadPageFragments() {
+  const responses = await Promise.all(
+    pagePaths.map(async path => {
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Failed to load ${path}`);
+      }
+
+      return response.text();
+    })
+  );
+
+  const main = document.querySelector('main');
+  main.innerHTML = responses.join('\n');
+}
+
+window.addEventListener('load', async () => {
+  await loadPageFragments();
   window.addEventListener('hashchange', () => displayContent(location.hash || '#'));
   displayContent(location.hash || '#');
 });
