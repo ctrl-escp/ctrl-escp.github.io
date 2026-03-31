@@ -883,6 +883,14 @@ header {
         font-weight: 400;
       }
 
+      .item-languages {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.5rem;
+        margin: 0.5rem 0;
+      }
+
       .item-language {
         color: #29A3EC;
         font-weight: 600;
@@ -894,6 +902,10 @@ header {
         border-radius: 1rem;
         border: 1px solid rgba(41, 163, 236, 0.3);
         margin: 0.5rem 0;
+      }
+
+      .item-languages .item-language {
+        margin: 0;
       }
 
       .item-links {
