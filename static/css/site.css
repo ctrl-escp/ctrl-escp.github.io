@@ -410,11 +410,6 @@ header {
         opacity: 0;
         transform: translateY(30px);
 
-        @media (max-width: 768px) {
-          padding: 1rem;
-          gap: 0.875rem;
-        }
-
         &.animate-in {
           animation: cardSlideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
@@ -438,6 +433,11 @@ header {
           }
         }
 
+        @media (max-width: 768px) {
+          padding: 1rem;
+          gap: 0.875rem;
+        }
+
         .card-icon {
           font-size: 1.5rem;
           filter: grayscale(0.3);
@@ -452,7 +452,7 @@ header {
         .card-content {
           flex: 1;
 
-          h4 {
+          h3 {
             font-size: 1rem;
             font-weight: 600;
             color: #f8f9fa;
@@ -512,7 +512,7 @@ header {
         }
 
         &:hover, &:focus {
-          transform: translateY(-6px) scale(1.05);
+          transform: translateY(-4px);
           background: linear-gradient(135deg,
             rgba(42, 45, 62, 0.8) 0%,
             rgba(39, 39, 52, 0.8) 100%);
@@ -772,6 +772,15 @@ header {
     }
   }
 }
+.project-link {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+}
 #articles {
   padding: 2rem 1rem;
 
@@ -903,6 +912,18 @@ header {
       }
     }
   }
+}
+.article-title-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.article-note {
+  color: #a0aec0;
+  font-size: 0.9rem;
+  font-style: italic;
 }
 #404 {
   padding: 3rem 1rem;
