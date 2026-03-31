@@ -5,7 +5,11 @@ function displayContent(target) {
   Array.from(document.querySelectorAll('nav a')).forEach(el => {
     if (el.dataset.target === target) {
       el.classList.add('active');
-    } else el.classList.remove('active');
+      el.setAttribute('aria-current', 'page');
+    } else {
+      el.classList.remove('active');
+      el.removeAttribute('aria-current');
+    }
   });
 
   let found = false;

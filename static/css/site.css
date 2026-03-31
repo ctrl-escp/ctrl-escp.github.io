@@ -20,9 +20,35 @@ a {
     color: wheat;
   }
   &:hover {
-    color: #ff6347;
+      color: #ff6347;
   }
 }
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: 0;
+  transform: translateY(-140%);
+  padding: 0.75rem 1rem;
+  background: #f8f9fa;
+  color: #111;
+  border-radius: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 1001;
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0.75rem);
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #7b94f4;
+  outline-offset: 3px;
+}
+
 header {
   display: flex;
   align-items: center;
@@ -48,17 +74,33 @@ header {
     }
   }
   nav {
-    display: flex;
-    gap: .5rem;
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+    }
     a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.25rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
       text-decoration: none;
     }
-    .active {
+    a.active,
+    a[aria-current="page"] {
       color: aquamarine;
+      background: rgba(255, 255, 255, 0.12);
     }
   }
   .github-icon {
     width: 2.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
   }
   .profile-pic {
     height: 2.5rem;
