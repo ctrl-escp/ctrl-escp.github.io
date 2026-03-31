@@ -19,9 +19,7 @@ function displayContent(target) {
       if (targetId === 'projects') {
         animateProjectCards();
       } else if (targetId === '' || targetId === 'home') {
-        setTimeout(() => {
-          initHomeAnimations();
-        }, 100);
+        initHomeAnimations();
       }
     } else {
       el.classList.add('hide');
@@ -186,13 +184,17 @@ function resetHomeAnimations() {
 }
 
 const pagePaths = [
-  'pages/home.html',
   'pages/projects.html',
   'pages/articles.html',
   'pages/not-found.html'
 ];
 
 async function loadPageFragments() {
+  const main = document.querySelector('main');
+  if (main.querySelector('#projects')) {
+    return;
+  }
+
   const responses = await Promise.all(
     pagePaths.map(async path => {
       const response = await fetch(path);
@@ -204,12 +206,16 @@ async function loadPageFragments() {
     })
   );
 
-  const main = document.querySelector('main');
-  main.innerHTML = responses.join('\n');
+  main.insertAdjacentHTML('beforeend', `\n${responses.join('\n')}`);
 }
 
 window.addEventListener('load', async () => {
-  await loadPageFragments();
+  try {
+    await loadPageFragments();
+  } catch (error) {
+    console.error(error);
+  }
+
   window.addEventListener('hashchange', () => displayContent(location.hash || '#'));
   displayContent(location.hash || '#');
 });
