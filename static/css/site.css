@@ -600,6 +600,15 @@ header {
   }
 }
 #projects {
+  padding: 2rem 1rem;
+
+  h2 {
+    text-align: center;
+    margin: 0 0 2rem 0;
+    font-size: 2rem;
+    color: #f8f9fa;
+  }
+
   .content {
     padding: 1rem;
     overflow-y: auto;
@@ -893,6 +902,22 @@ header {
         }
       }
     }
+  }
+}
+#404 {
+  padding: 3rem 1rem;
+  text-align: center;
+
+  h2 {
+    margin: 0 0 1rem 0;
+    font-size: 2rem;
+    color: #f8f9fa;
+  }
+
+  p {
+    max-width: 32rem;
+    margin: 0.5rem auto;
+    color: #cbd5e0;
   }
 }
 .hide {
