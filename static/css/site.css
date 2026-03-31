@@ -847,8 +847,9 @@ header {
         opacity: 1;
       }
 
-      &:hover .item-img {
-        transform: scale(1.1) rotate(5deg);
+      &:hover .item-img,
+      &:focus-within .item-img {
+        transform: scale(1.1) rotate(var(--item-img-rotation, 5deg));
       }
 
       &:hover .item-header {

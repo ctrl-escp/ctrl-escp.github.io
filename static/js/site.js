@@ -70,6 +70,49 @@ function resetProjectCards() {
   });
 }
 
+let rotateProjectIconClockwise = true;
+
+function applyNextProjectIconRotation(card) {
+  card.style.setProperty(
+    '--item-img-rotation',
+    rotateProjectIconClockwise ? '5deg' : '-5deg'
+  );
+  rotateProjectIconClockwise = !rotateProjectIconClockwise;
+}
+
+function setupProjectCardRotationToggle() {
+  const cards = document.querySelectorAll('#projects .item');
+
+  cards.forEach(card => {
+    if (card.dataset.rotationToggleReady === 'true') {
+      return;
+    }
+
+    card.dataset.rotationToggleReady = 'true';
+
+    card.addEventListener('pointerenter', () => {
+      applyNextProjectIconRotation(card);
+    });
+
+    card.addEventListener('focusin', () => {
+      if (card.dataset.focusRotationActive === 'true') {
+        return;
+      }
+
+      applyNextProjectIconRotation(card);
+      card.dataset.focusRotationActive = 'true';
+    });
+
+    card.addEventListener('focusout', event => {
+      if (card.contains(event.relatedTarget)) {
+        return;
+      }
+
+      card.dataset.focusRotationActive = 'false';
+    });
+  });
+}
+
 function typewriterEffect(element, originalText, speed = 80) {
   if (!element || !originalText) return;
 
@@ -221,6 +264,7 @@ async function loadPageFragments() {
 window.addEventListener('load', async () => {
   try {
     await loadPageFragments();
+    setupProjectCardRotationToggle();
   } catch (error) {
     console.error(error);
   }
